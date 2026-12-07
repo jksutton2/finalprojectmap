@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="Jacob Sutton" />
+    <title>Mental Health Accessibility in Illinois</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+
+    <!-- Bootstrap CSS -->
+    <link href="css/styles.css" rel="stylesheet" />
+
+    <!-- Leaflet CSS and JavaScript -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- County data -->
+    <script type="text/javascript" src="Illinois_Counties.js"></script>
+
+    <style>
+        #map1, #map2 {
+            height: 600px;
+            width: 100%;
+            border: 1px solid gray;
+            z-index: 0;
+        }
+
+        .legend {
+            background: white;
+            padding: 10px;
+            line-height: 22px;
+            color: #333;
+            border: 1px solid gray;
+        }
+
+        .legend i {
+            width: 18px;
+            height: 18px;
+            float: left;
+            margin-right: 8px;
+            margin-top: 2px;
+        }
+
+        section {
+            padding-top: 80px;
+            padding-bottom: 80px;
+            scroll-margin-top: 50px;
+        }
+
+        .leaflet-interactive:focus {
+            outline: 2px solid black;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" id="mainNav">
+        <div class="container px-4">
+            <a class="navbar-brand" href="#page-top">Mental Health in Illinois</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarResponsive" aria-controls="navbarResponsive"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#providers">Map 1</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#insurance">Map 2</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#findings">Findings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#resources">Resources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sources">Sources</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="bg-primary bg-gradient text-white">
+        <div class="container px-4 text-center">
+            <h1 class="fw-bolder">Comparing Rural and Urban Access to Mental Health Treatment in Illinois</h1>
+            <p class="lead">By: Jacob Sutton</p>
+            <p>Interactive Cartography<br>Northeastern Illinois University</p>
+            <a class="btn btn-lg btn-light" href="#about">Explore the Project</a>
+        </div>
+    </header>
+
+    <!-- About section -->
+    <section id="about">
+        <div class="container px-4">
+            <div class="row gx-4 justify-content-center">
+                <div class="col-lg-9">
+
+                    <h2>About This Project</h2>
+
+                    <p class="lead">Access to mental health treatment can vary depending on where an individual lives and their ability to afford healthcare.</p>
+
+                    <p>Illinois contains a variety of communities ranging from large metropolitan areas, like Chicago, to smaller cities and rural communities. These geographic differences may influence the availability of mental health services.</p>
+
+                    <p>This project looks at two potential barriers to mental health treatment across all Illinois counties: the availability of mental health providers and health insurance coverage.</p>
+
+                    <h3>Research Question</h3>
+
+                    <p>How does mental health provider availability differ between rural and urban counties in Illinois, and how might health insurance coverage contribute to differences in accessibility?</p>
+
+                    <h3>County Classifications</h3>
+
+                    <ul>
+                        <li><b>Metropolitan:</b> Counties belonging to metropolitan areas associated with a population of at least 50,000 people.</li>
+                        <li><b>Micropolitan:</b> Counties belonging to areas associated with a population between 10,000 and 49,999 people.</li>
+                        <li><b>Noncore:</b> Counties belonging to areas associated with an urban population below 10,000 people.</li>
+                    </ul>
+
+                    <p>Micropolitan and noncore counties are both considered nonmetropolitan. Individual counties may contain both rural and urban populations.</p>
+
+                    <h3>Data and Methods</h3>
+
+                    <p>County boundaries from the 2024 TIGER/Line dataset were combined with population and insurance data from the American Community Survey and mental health provider statistics from the 2025 County Health Rankings release.</p>
+
+                    <p>The datasets were joined using county FIPS codes. The combined dataset was converted into a JavaScript file, and used to create the two maps below in Leaflet.</p>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map 1 section -->
+    <section class="bg-light" id="providers">
+        <div class="container px-4">
+            <div class="row gx-4 justify-content-center">
+                <div class="col-lg-10">
+
+                    <h2>Map 1: Mental Health Provider Availability</h2>
+                    <p class="lead">Mental health providers per 100,000 residents</p>
+
+                    <p>This map examines the geographic distribution of mental health providers across Illinois. Provider rates are used instead of total provider counts.</p>
+
+                    <p>Darker blue counties have more providers per 100,000 people, while lighter blue counties have fewer. Gray counties represent unavailable data. Click a county to view additional information.</p>
+
+                    <div id="map1" role="region" aria-label="Mental health providers per 100,000 residents by Illinois county"></div>
+
+                    <p class="text-muted mt-2"><small>Source: 2025 County Health Rankings and Roadmaps; 2024 TIGER/Line county boundaries.</small></p>
+
+                    <h3>Map 1 Findings</h3>
+
+                    <p>Median mental health providers per 100,000 residents:</p>
+
+                    <ul>
+                        <li>Metropolitan counties: 213.33</li>
+                        <li>Micropolitan counties: 223.56</li>
+                        <li>Noncore counties: 155.14</li>
+                    </ul>
+
+                    <p>Noncore counties have the lowest provider availability, 27% lower than metropolitan counties. This suggests that the most rural counties may face greater challenges related to the local availability of mental health professionals.</p>
+
+                    <p>Interestingly, micropolitan counties have a slightly higher median provider rate than metropolitan counties. Smaller regional cities likely play an important role in providing mental health services to surrounding communities/counties.</p>
+
+                    <p>Provider statistics were unavailable for five counties. These counties are displayed in gray.</p>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map 2 section -->
+    <section id="insurance">
+        <div class="container px-4">
+            <div class="row gx-4 justify-content-center">
+                <div class="col-lg-10">
+
+                    <h2>Map 2: Health Insurance Coverage</h2>
+                    <p class="lead">Percentage of residents without health insurance</p>
+
+                    <p>Health insurance coverage represents another potential barrier to accessing mental health treatment. Individuals without insurance could face greater out-of-pocket expenses when seeking necessary care.</p>
+
+                    <p>This map displays the percentage of the population without health insurance. Darker orange counties have higher uninsured percentages, while lighter orange counties have lower percentages.</p>
+
+                    <p>Select a county to view its classification and health insurance statistics.</p>
+
+                    <div id="map2" role="region" aria-label="Percentage of residents without health insurance by Illinois county"></div>
+
+                    <p class="text-muted mt-2"><small>Source: U.S. Census Bureau, 2020-2024 American Community Survey, Table S2701.</small></p>
+
+                    <h3>Map 2 Findings</h3>
+
+                    <p>Median percentage of residents without health insurance:</p>
+
+                    <ul>
+                        <li>Metropolitan counties: 5.1%</li>
+                        <li>Micropolitan counties: 5.0%</li>
+                        <li>Noncore counties: 5.3%</li>
+                    </ul>
+
+                    <p>Differences in median uninsured percentages between county classifications are relatively small. However, individual counties experience considerably higher uninsured rates, indicating that there are financial barriers at the local level.</p>
+
+                    <p>Unlike provider availability, health insurance coverage does not appear to follow a rural-to-urban pattern based on the county-level medians.</p>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Findings section -->
+    <section class="bg-light" id="findings">
+        <div class="container px-4">
+            <div class="row gx-4 justify-content-center">
+                <div class="col-lg-9">
+
+                    <h2>Findings and Conclusions</h2>
+
+                    <p>The two maps illustrate different barriers to accessing mental health treatment in Illinois. The first looks at geographic availability, while the second examines financial barriers.</p>
+
+                    <p>Noncore counties generally have lower mental health provider availability than metropolitan and micropolitan counties. However, differences in health insurance coverage are less noticeable between county classifications.</p>
+
+                    <p>These findings suggest that the geographic availability of providers may be an important consideration when looking at mental health accessibility in rural Illinois.</p>
+
+                    <h3>Limitations</h3>
+
+                    <ul>
+                        <li>Provider rates do not account for appointment availability or travel distance.</li>
+                        <li>Health insurance coverage does not guarantee affordable mental health treatment.</li>
+                        
+                        <li>Provider statistics are unavailable for five counties.</li>
+                        <li>American Community Survey estimates are not  100% accurate.</li>
+                        
+                    </ul>
+
+                    <p>Further research could include individual facility locations, travel times, and provider insurance acceptance to better represent accessibility throughout Illinois.</p>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mental health resources -->
+    <section id="resources">
+        <div class="container px-4">
+            <div class="row gx-4 justify-content-center">
+                <div class="col-lg-9">
+
+                    <h2>Mental Health Resources</h2>
+
+                    <p>The following resources provide mental health information, crisis support, and help locating treatment services.</p>
+
+                    <h4>988 Suicide &amp; Crisis Lifeline</h4>
+                    <p>Free and confidential emotional support is available 24 hours a day.</p>
+                    <p>Call or text <a href="tel:988">988</a> or visit <a href="https://988lifeline.org/">988lifeline.org</a>.</p>
+
+                    <h4>Find Mental Health Treatment</h4>
+                    <p>SAMHSA provides information about mental health and substance use treatment services.</p>
+                    <p>National Helpline: <a href="tel:18006624357">1-800-662-4357</a></p>
+                    <p><a href="https://findtreatment.gov/">Find Treatment Near You</a></p>
+                    
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sources section -->
+    <section class="bg-light" id="sources">
+        <div class="container px-4">
+            <div class="row gx-4 justify-content-center">
+                <div class="col-lg-9">
+
+                    <h2>Data Sources</h2>
+
+                    <ul>
+                        <li class="mb-2">U.S. Census Bureau. 2024 TIGER/Line County Boundaries.
+                            <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2024.html">Dataset</a>
+                        </li>
+                        <li class="mb-2">U.S. Census Bureau. 2020-2024 ACS, Table B01003: Total Population.
+                            <a href="https://data.census.gov/table/ACSDT5Y2024.B01003">Dataset</a>
+                        </li>
+                        <li class="mb-2">U.S. Census Bureau. 2020-2024 ACS, Table S2701: Health Insurance Coverage.
+                            <a href="https://data.census.gov/table/ACSST5Y2024.S2701">Dataset</a>
+                        </li>
+                        <li class="mb-2">University of Wisconsin Population Health Institute. 2025 County Health Rankings and Roadmaps: Illinois Data.
+                            <a href="https://www.countyhealthrankings.org/health-data/illinois/data-and-resources">Dataset</a>
+                        </li>
+                        <li class="mb-2">County Health Rankings and Roadmaps. Mental Health Provider Measure.
+                            <a href="https://www.countyhealthrankings.org/health-data/community-conditions/health-infrastructure/clinical-care/mental-health-providers">Methodology</a>
+                        </li>
+                        <li class="mb-2">U.S. Office of Management and Budget. 2023 Metropolitan and Micropolitan Statistical Area Classifications.
+                            <a href="https://www.census.gov/programs-surveys/metro-micro.html">Information</a>
+                        </li>
+                    </ul>
+
+                    <h3>Mapping and Web Design</h3>
+
+                    <ul>
+                        <li><a href="https://leafletjs.com/">Leaflet</a></li>
+                        <li>Esri World Light Gray Canvas Basemap</li>
+                        <li><a href="https://colorbrewer2.org/">ColorBrewer</a></li>
+                        <li><a href="https://startbootstrap.com/template/scrolling-nav">Bootstrap Scrolling Nav Template</a></li>
+                        <li><a href="https://neiugis.github.io/lab3/">Lab 3 as well as other labs</a></li>
+                    </ul>
+
+                    <h3>AI Usage Statement</h3>
+
+                    <p>ChatGPT was used to assist with
+                        fact checking data, and troubleshooting certain errors (I had a fair amount of missing punctuation/syntax).</p>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5 bg-dark">
+        <div class="container px-4">
+            <p class="m-0 text-center text-white">Jacob Sutton | GES 487 <br>Northeastern Illinois University</p>
+        </div>
+    </footer>
+
+    <!-- Interactive map code -->
+    <script type="text/javascript">
+
+        // MAP 1: MENTAL HEALTH PROVIDERS
+
+        // Create map and add basemap
+        var map1 = L.map('map1', {scrollWheelZoom: false}).setView([40, -89.2], 6);
+
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles &copy; Esri',
+            maxZoom: 11
+        }).addTo(map1);
+
+        // Assign colors based on provider rates
+        function getColor1(d) {
+            if (d == null || d === "" || !isFinite(Number(d))) return '#bdbdbd';
+
+            return d >= 400 ? '#08519c' :
+                   d >= 250 ? '#3182bd' :
+                   d >= 150 ? '#6baed6' :
+                   d >= 75  ? '#bdd7e7' :
+                              '#eff3ff';
+        }
+
+        // Style county polygons
+        function style1(feature) {
+            return {
+                fillColor: getColor1(feature.properties.Providers_Per_100k),
+                weight: 1,
+                opacity: 1,
+                color: 'gray',
+                fillOpacity: 0.85
+            };
+        }
+
+        // Highlight county
+        function highlightFeature1(e) {
+            e.target.setStyle({weight: 3, color: '#333'});
+        }
+
+        function resetHighlight1(e) {
+            counties1.resetStyle(e.target);
+        }
+
+        // County popups
+        function onEachFeature1(feature, layer) {
+            var p = feature.properties;
+
+            layer.bindPopup(
+                "<b>" + p.County + " County</b><br>" +
+                "Classification: " + p.Metro_Class + "<br>" +
+                "Population: " + p.Population + "<br>" +
+                "Mental health providers: " + displayValue(p.MH_Providers) + "<br>" +
+                "Providers per 100,000: " + displayValue(p.Providers_Per_100k)
+            );
+
+            layer.on({
+                mouseover: highlightFeature1,
+                mouseout: resetHighlight1
+            });
+        }
+
+        // Add county data
+        var counties1 = L.geoJson(data, {
+            style: style1,
+            onEachFeature: onEachFeature1
+        }).addTo(map1);
+
+        map1.fitBounds(counties1.getBounds());
+
+        // Map 1 legend
+        var legend1 = L.control({position: 'bottomright'});
+
+        legend1.onAdd = function(map) {
+            var div = L.DomUtil.create('div', 'legend');
+            var grades = [0, 75, 150, 250, 400];
+            var labels = ['0 - &lt;75', '75 - &lt;150', '150 - &lt;250', '250 - &lt;400', '400+'];
+
+            div.innerHTML = '<b>Providers per 100,000</b><br>';
+
+            for (var i = 0; i < grades.length; i++) {
+                div.innerHTML += '<i style="background:' + getColor1(grades[i]) + '"></i>' + labels[i] + '<br>';
+            }
+
+            div.innerHTML += '<i style="background:#bdbdbd"></i>No data<br>';
+            return div;
+        };
+
+        legend1.addTo(map1);
+        
+
+
+        // MAP 2: HEALTH INSURANCE COVERAGE
+
+        // Create map and add basemap
+        var map2 = L.map('map2', {scrollWheelZoom: false}).setView([40, -89.2], 6);
+
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles &copy; Esri',
+            maxZoom: 11
+        }).addTo(map2);
+
+        // Assign colors based on uninsured percentage
+        function getColor2(d) {
+            if (d == null || d === "" || !isFinite(Number(d))) return '#bdbdbd';
+
+            return d >= 10 ? '#a63603' :
+                   d >= 7  ? '#e6550d' :
+                   d >= 5  ? '#fd8d3c' :
+                   d >= 4  ? '#fdbe85' :
+                             '#feedde';
+        }
+
+        // Style county polygons
+        function style2(feature) {
+            return {
+                fillColor: getColor2(feature.properties.Pct_Uninsured),
+                weight: 1,
+                opacity: 1,
+                color: 'gray',
+                fillOpacity: 0.85
+            };
+        }
+
+        // Highlight county
+        function highlightFeature2(e) {
+            e.target.setStyle({weight: 3, color: '#333'});
+        }
+
+        function resetHighlight2(e) {
+            counties2.resetStyle(e.target);
+        }
+
+        // County popups
+        function onEachFeature2(feature, layer) {
+            var p = feature.properties;
+
+            layer.bindPopup(
+                "<b>" + p.County + " County</b><br>" +
+                "Classification: " + p.Metro_Class + "<br>" +
+                "Insured population: " + displayValue(p.Insured) + "<br>" +
+                "Uninsured population: " + displayValue(p.Uninsured) + "<br>" +
+                "Percentage uninsured: " + displayValue(p.Pct_Uninsured, "%")
+            );
+
+            layer.on({
+                mouseover: highlightFeature2,
+                mouseout: resetHighlight2
+            });
+        }
+
+        // Add county data
+        var counties2 = L.geoJson(data, {
+            style: style2,
+            onEachFeature: onEachFeature2
+        }).addTo(map2);
+
+        map2.fitBounds(counties2.getBounds());
+
+        // Map 2 legend
+        var legend2 = L.control({position: 'bottomright'});
+
+        legend2.onAdd = function(map) {
+            var div = L.DomUtil.create('div', 'legend');
+            var grades = [0, 4, 5, 7, 10];
+            var labels = ['0% - &lt;4%', '4% - &lt;5%', '5% - &lt;7%', '7% - &lt;10%', '10%+'];
+
+            div.innerHTML = '<b>Percentage Uninsured</b><br>';
+
+            for (var i = 0; i < grades.length; i++) {
+                div.innerHTML += '<i style="background:' + getColor2(grades[i]) + '"></i>' + labels[i] + '<br>';
+            }
+
+            return div;
+        };
+
+        legend2.addTo(map2);
+        
+
+
+        // Display missing data correctly in popups
+        function displayValue(value, suffix) {
+            if (value == null || value === "" || !isFinite(Number(value))) {
+                return "Data unavailable";
+            }
+            return Number(value).toLocaleString("en-US") + (suffix || "");
+        }
+
+        // Keyboard accessibility
+        function keyboardAccess(layer) {
+            var element = layer.getElement();
+
+            if (element) {
+                element.setAttribute('tabindex', '0');
+                element.setAttribute('role', 'button');
+                element.setAttribute('aria-label', layer.feature.properties.County + ' County');
+
+                element.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        layer.openPopup();
+                    }
+                });
+            }
+        }
+
+        counties1.eachLayer(keyboardAccess);
+        counties2.eachLayer(keyboardAccess);
+
+    </script>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scripts.js"></script>
+
+</body>
+</html>
